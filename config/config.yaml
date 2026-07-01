@@ -1,0 +1,30 @@
+# Central Configuration for Bankruptcy Prediction Pipeline
+
+data:
+  raw_path: "data.csv"
+  test_size: 0.2
+  random_state: 42
+  target_col: "Bankrupt?"
+
+preprocessing:
+  scaler: "robust"          # 'robust' (recommended for financial ratios) or 'standard'
+  balance_method: "weights" # 'weights' (recommended), 'smote', or 'none'
+  variance_threshold: 0.01  # remove features with low variance
+
+model:
+  type: "random_forest"     # 'random_forest' or 'logistic_regression'
+  random_forest:
+    n_estimators: 100
+    max_depth: 12
+    min_samples_split: 5
+    min_samples_leaf: 2
+  logistic_regression:
+    c_val: 1.0
+    max_iter: 1000
+
+paths:
+  model_dir: "models"
+  model_name: "bankruptcy_model.joblib"
+  scaler_name: "preprocessor_scaler.joblib"
+  features_name: "selected_features.joblib"
+  report_dir: "reports"
